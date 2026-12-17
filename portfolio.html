@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Portfolio — TYCIA Foundation</title>
+  <meta name="description" content="Explore TYCIA Foundation's evolving portfolio across four Reimagining themes: Regions of Conflict, Education, Youth Leadership, and Criminal Justice.">
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="portfolio">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Our Portfolio</span></div>
+        <h1>An evolving portfolio of people-led solutions.</h1>
+        <p class="lead">
+          TYCIA has founded, co-created, incubated, and supported initiatives across 15+ years. Explore our work through four organising <em>Reimagining</em> themes—or filter every initiative by stage, geography, and relationship.
+        </p>
+      </div>
+    </section>
+
+    <!-- Primary Entry: Four 'Reimagining' Themes (Blueprint Sec 6 & 7) -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Four Reimagining Themes</h2>
+            <p class="lead" style="margin-top:0.4rem; margin-bottom:0;">Primary entry points connecting TYCIA’s work across conflict regions, education, youth leadership, and criminal justice.</p>
+          </div>
+        </div>
+
+        <div class="cards-grid-2" id="theme-entry-grid"></div>
+      </div>
+    </section>
+
+    <!-- Filterable Full Portfolio Directory -->
+    <section class="section section-soft" aria-labelledby="directory-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="directory-heading">Full Portfolio Directory</h2>
+            <p class="lead" style="margin-top:0.4rem; margin-bottom:0;">
+              Every initiative carries an explicit relationship label and stage—avoiding forcing historical or partner programmes into a single form.
+            </p>
+          </div>
+          <div id="portfolio-count" style="font-weight:600; color:var(--accent-primary);"></div>
+        </div>
+
+        <div class="filter-panel" role="region" aria-label="Filter portfolio initiatives">
+          <div class="filter-field">
+            <label for="f-theme">Theme</label>
+            <select id="f-theme">
+              <option value="all">All themes</option>
+              <option value="conflict">01. Reimagining Regions of Conflict</option>
+              <option value="education">02. Reimagining Education</option>
+              <option value="youth">03. Reimagining Youth Leadership</option>
+              <option value="criminal-justice">04. Reimagining Criminal Justice</option>
+              <option value="legacy">Legacy &amp; Sister Platforms</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-stage">Stage</label>
+            <select id="f-stage">
+              <option value="all">All stages</option>
+              <option value="Seeded / Launched">Seeded / Launched</option>
+              <option value="Incubating">Incubating</option>
+              <option value="Strengthening">Strengthening</option>
+              <option value="Scaling">Scaling</option>
+              <option value="Independent / Alumni">Independent / Alumni</option>
+              <option value="Concluded / Legacy">Concluded / Legacy</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-geo">Geography</label>
+            <select id="f-geo">
+              <option value="all">All geographies</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Jammu & Kashmir">Jammu &amp; Kashmir</option>
+              <option value="Madhya Pradesh">Madhya Pradesh</option>
+              <option value="Uttarakhand">Uttarakhand</option>
+              <option value="North India">North India</option>
+              <option value="US–India">US–India</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="f-rel">TYCIA Relationship</label>
+            <select id="f-rel">
+              <option value="all">All relationships</option>
+              <option value="Founded by TYCIA">Founded by TYCIA</option>
+              <option value="Co-created">Co-created</option>
+              <option value="Incubated / accelerated">Incubated / accelerated</option>
+              <option value="Enabled / supported">Enabled / supported</option>
+              <option value="Partnered / implemented">Partnered / implemented</option>
+              <option value="Alumni / independent">Alumni / independent</option>
+              <option value="Legacy / concluded">Legacy / concluded</option>
+            </select>
+          </div>
+          <div>
+            <button class="btn btn-outline" id="f-reset" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="portfolio-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Relationship Taxonomy Legend -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-stack">
+          <h2>How We Label Relationships</h2>
+          <p class="lead" style="margin-top:0.4rem;">Accuracy builds institutional credibility. Every initiative profile states TYCIA’s exact historical and current role.</p>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">Relationship Label</th>
+                <th>Editorial Rule</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="badge badge-rel">Founded by TYCIA</span></td><td>TYCIA originated the idea and established the initiative. Founder/leadership and current ownership are stated clearly.</td></tr>
+              <tr><td><span class="badge badge-rel">Co-created</span></td><td>TYCIA and one or more leaders or institutional partners jointly designed and launched the initiative.</td></tr>
+              <tr><td><span class="badge badge-rel">Incubated / accelerated</span></td><td>An existing leader or initiative received structured support to strengthen its model, organisation, or scale.</td></tr>
+              <tr><td><span class="badge badge-rel">Enabled / supported</span></td><td>TYCIA provided a defined contribution such as capital, mentoring, systems, technical support, or networks.</td></tr>
+              <tr><td><span class="badge badge-rel">Partnered / implemented</span></td><td>TYCIA worked alongside another institution to deliver a defined programme or intervention.</td></tr>
+              <tr><td><span class="badge badge-stage">Alumni / independent</span></td><td>The initiative has moved into a more autonomous phase while retaining a documented ecosystem relationship.</td></tr>
+              <tr><td><span class="badge badge-legacy">Legacy / concluded</span></td><td>The work is no longer active as a current flagship, but remains part of TYCIA’s institutional learning and history.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { themes, initiatives } = window.TYCIA_DATA;
+
+      // Render 4 primary Reimagining Theme entry cards
+      const themeGrid = document.getElementById("theme-entry-grid");
+      themeGrid.innerHTML = themes.map((t) => {
+        const items = initiatives.filter((i) => i.theme === t.id);
+        const names = items.map((i) => i.name).join(" · ");
+        return `
+          <article class="init-card">
+            <div class="init-thumb">
+              <img src="${t.heroImage}" alt="${t.title}" loading="lazy">
+            </div>
+            <div class="init-body">
+              <div class="init-theme-label tnum">THEME ${t.num} · ${items.length} INITIATIVE${items.length > 1 ? "S" : ""}</div>
+              <h3><a href="theme.html?theme=${t.id}">${t.title}</a></h3>
+              <p class="init-desc">${t.subtitle}</p>
+              <div class="init-meta">
+                <div><strong>Portfolio nested here:</strong> ${names}</div>
+              </div>
+            </div>
+            <div class="init-actions">
+              <a class="link-arrow" href="theme.html?theme=${t.id}">Open theme landing page</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Filterable directory
+      const fTheme = document.getElementById("f-theme");
+      const fStage = document.getElementById("f-stage");
+      const fGeo = document.getElementById("f-geo");
+      const fRel = document.getElementById("f-rel");
+      const fReset = document.getElementById("f-reset");
+      const grid = document.getElementById("portfolio-cards-grid");
+      const countEl = document.getElementById("portfolio-count");
+
+      function renderFiltered() {
+        const th = fTheme.value;
+        const st = fStage.value.toLowerCase();
+        const ge = fGeo.value;
+        const rl = fRel.value;
+
+        const filtered = initiatives.filter((item) => {
+          if (th !== "all" && item.theme !== th) return false;
+          if (st !== "all" && item.stage.toLowerCase() !== st) return false;
+          if (ge !== "all" && item.geography !== ge) return false;
+          if (rl !== "all" && item.relationship !== rl) return false;
+          return true;
+        });
+
+        countEl.textContent = `Showing ${filtered.length} of ${initiatives.length} initiatives`;
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="prop-box" style="grid-column:1/-1; text-align:center; padding:2rem;">No initiatives match those combined filters. <button class="btn btn-outline" type="button" onclick="document.getElementById('f-reset').click()" style="margin-left:0.5rem;">Reset filters</button></div>`;
+          return;
+        }
+        grid.innerHTML = filtered.map(window.TYCIA_UI.renderInitiativeCard).join("");
+      }
+
+      [fTheme, fStage, fGeo, fRel].forEach((sel) => sel.addEventListener("change", renderFiltered));
+      fReset.addEventListener("click", () => {
+        fTheme.value = "all";
+        fStage.value = "all";
+        fGeo.value = "all";
+        fRel.value = "all";
+        renderFiltered();
+      });
+
+      renderFiltered();
+    });
+  </script>
+</body>
+</html>

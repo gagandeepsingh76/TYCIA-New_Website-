@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Initiative Profile — TYCIA Foundation Portfolio</title>
+  <meta name="description" content="Detailed portfolio profile covering challenge, proximate leadership, TYCIA's incubation contribution, model, and verified impact.">
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="portfolio">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero" id="init-hero"></section>
+
+    <section class="section">
+      <div class="container prop-grid" id="init-overview"></div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container prop-grid" id="init-journey-model"></div>
+    </section>
+
+    <section class="section section-dark" id="init-impact"></section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Related Portfolio Initiatives</h2>
+          </div>
+          <a class="link-arrow" href="portfolio.html">View all 18 portfolio entries</a>
+        </div>
+        <div class="cards-grid" id="init-related"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || "project-jazba";
+      const { initiatives } = window.TYCIA_DATA;
+      const item = initiatives.find((i) => i.id === id) || initiatives[0];
+
+      document.title = `${item.name} — TYCIA Foundation Portfolio`;
+      const isLegacy = item.relationship === "Legacy / concluded";
+      const themeLink = item.theme === "legacy" ? "portfolio.html" : `theme.html?theme=${item.theme}`;
+
+      const extBtn = item.externalUrl
+        ? `<a class="btn btn-primary" href="${item.externalUrl}" target="_blank" rel="noopener noreferrer">${item.externalLabel}</a>`
+        : `<span class="badge badge-geo" style="padding:0.55rem 0.9rem; font-size:0.84rem;">${item.externalLabel}</span>`;
+
+      document.getElementById("init-hero").innerHTML = `
+        <div class="container hero-grid">
+          <div>
+            <div class="breadcrumb"><a href="index.html">Home</a> / <a href="portfolio.html">Portfolio</a> / <a href="${themeLink}">${item.themeLabel}</a></div>
+            <div class="tag-row" style="margin-bottom:0.85rem;">
+              <span class="badge ${isLegacy ? "badge-legacy" : "badge-rel"}">${item.relationship}</span>
+              <span class="badge badge-stage">${item.stage}</span>
+              <span class="badge badge-geo">${item.geography} · ${item.year}</span>
+            </div>
+            <h1>${item.name}</h1>
+            <p class="lead">${item.summary}</p>
+            <div class="btn-group" style="margin-top:1.4rem;">
+              ${extBtn}
+              <a class="btn btn-outline" href="partner.html">Collaborate on this work</a>
+            </div>
+          </div>
+          <div class="collage-frame" style="aspect-ratio:16/10;">
+            <img src="${item.image}" alt="${item.imageAlt}">
+          </div>
+        </div>
+      `;
+
+      document.getElementById("init-overview").innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div>
+            <h2>The Challenge</h2>
+            <p style="margin-top:0.6rem; color:var(--ink-secondary);">${item.challenge}</p>
+          </div>
+          <div>
+            <h2>The Idea &amp; Response</h2>
+            <p style="margin-top:0.6rem; color:var(--ink-secondary);">${item.idea}</p>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="prop-box highlight" style="padding:1.4rem;">
+            <h3>TYCIA’s Contribution</h3>
+            <p style="margin:0.55rem 0 0; color:var(--ink-primary);">${item.tyciaRole}</p>
+          </div>
+          <div class="prop-box" style="padding:1.4rem;">
+            <h3>Proximate Leaders &amp; Stewards</h3>
+            <p style="margin:0.55rem 0 0; color:var(--ink-secondary);">${item.leaders}</p>
+          </div>
+        </div>
+      `;
+
+      const journeyHtml = item.journey.map((step) => `
+        <div class="timeline-item">
+          <p style="margin:0; font-size:0.92rem; color:var(--ink-secondary);">${step}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("init-journey-model").innerHTML = `
+        <div class="prop-box" style="padding:1.5rem;">
+          <h3 style="margin-bottom:1rem;">Initiative Journey &amp; Milestones</h3>
+          <div class="timeline">${journeyHtml}</div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1rem;">
+          <div class="prop-box" style="padding:1.4rem;">
+            <h3>Operating Model</h3>
+            <p style="margin:0.55rem 0 0; font-size:0.93rem; color:var(--ink-secondary);">${item.model}</p>
+          </div>
+          <div class="prop-box" style="padding:1.4rem;">
+            <h3>Partnerships &amp; Recognition</h3>
+            <p style="margin:0.55rem 0 0; font-size:0.93rem; color:var(--ink-secondary);">${item.partnerships}</p>
+          </div>
+        </div>
+      `;
+
+      const impactTiles = item.impact.map((m) => `
+        <div class="metric-tile">
+          <div class="metric-val tnum">${m.metric}</div>
+          <p class="metric-context" style="font-size:0.9rem;">${m.label}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("init-impact").innerHTML = `
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Evidence &amp; Verified Indicators</h2>
+              <p class="lead" style="margin-top:0.4rem; margin-bottom:0;">Context-bound figures scoped to geography and timeframe.</p>
+            </div>
+            <a class="btn btn-ember" href="support.html">Support TYCIA’s portfolio</a>
+          </div>
+          <div class="${item.impact.length <= 2 ? "cards-grid-2" : "metrics-grid"}">${impactTiles}</div>
+        </div>
+      `;
+
+      const related = initiatives.filter((x) => x.id !== item.id && x.theme === item.theme).slice(0, 3);
+      const fallback = related.length ? related : initiatives.filter((x) => x.id !== item.id).slice(0, 3);
+      document.getElementById("init-related").innerHTML = fallback.map(window.TYCIA_UI.renderInitiativeCard).join("");
+    });
+  </script>
+</body>
+</html>

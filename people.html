@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>People — Changemakers, Team &amp; Ecosystem | TYCIA Foundation</title>
+  <meta name="description" content="Meet the proximate changemakers, co-founders, team leads, alumni, and advisors driving TYCIA Foundation's portfolio.">
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="people">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>People</span></div>
+        <h1>Change is led by people closest to the issue.</h1>
+        <p class="lead">
+          TYCIA’s ecosystem brings together community changemakers, co-founders, field practitioners, alumni leaders, and institutional advisors—portrayed with consent-led dignity, never as passive beneficiaries.
+        </p>
+      </div>
+    </section>
+
+    <!-- Changemakers & Founders -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-stack">
+          <h2>Changemakers &amp; Co-Founders</h2>
+          <p class="lead" style="margin-top:0.4rem;">Leaders who co-founded TYCIA or emerged from within its initiatives to steward communities and institutions.</p>
+        </div>
+        <div class="cards-grid-2" id="changemakers-grid"></div>
+      </div>
+    </section>
+
+    <!-- Core & Field Team -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>TYCIA Team &amp; Practice Leads</h2>
+            <p class="lead" style="margin-top:0.4rem; margin-bottom:0;">
+              Supported by a 56-member full-time organisational team and 100+ grassroots field staff and volunteers across India. <em>(Active 2026 titles are tagged for final HR confirmation prior to launch.)</em>
+            </p>
+          </div>
+        </div>
+        <div class="cards-grid" id="team-grid"></div>
+      </div>
+    </section>
+
+    <!-- Advisors, Co-Creators & Alumni -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header-stack">
+          <h2>Advisors, Institutional Co-Creators &amp; Alumni</h2>
+          <p class="lead" style="margin-top:0.4rem;">External governance partners, alumni founders, and cross-border advisory collaborations.</p>
+        </div>
+        <div class="cards-grid-2" id="advisors-grid"></div>
+
+        <div class="prop-box highlight" style="margin-top:2rem; padding:1.45rem;">
+          <h3>Consent-Led Storytelling Commitment</h3>
+          <p style="margin:0.45rem 0 0; font-size:0.93rem; color:var(--ink-primary);">
+            Every portrait, name, biography, and field quote on TYCIA’s website is published with informed consent. Where an initiative operates in sensitive environments (prisons or border zones), we protect individual privacy while elevating collective community agency.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { people } = window.TYCIA_DATA;
+
+      document.getElementById("changemakers-grid").innerHTML = people.changemakers.map((p) => `
+        <article class="person-card">
+          <div class="person-portrait" style="background-color:#e9e3d7;">
+            <img src="${p.image}" alt="${p.name}">
+          </div>
+          <div class="person-body">
+            <div class="tag-row"><span class="badge badge-rel">${p.category}</span></div>
+            <h3 style="margin-top:0.25rem;">${p.name}</h3>
+            <div class="person-role">${p.role}</div>
+            <p style="font-size:0.91rem; color:var(--ink-secondary); margin:0.25rem 0 0;">${p.bio}</p>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("team-grid").innerHTML = people.team.map((t) => {
+        const initials = t.name.split(" ").map((w) => w[0]).join("").slice(0, 2);
+        return `
+          <article class="person-card">
+            <div class="person-body">
+              <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+                <div style="width:44px; height:44px; border-radius:50%; background:var(--accent-primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-serif); font-weight:700; flex-shrink:0;">${initials}</div>
+                <div>
+                  <h3 style="font-size:1.12rem;">${t.name}</h3>
+                  <div class="person-role">${t.role}</div>
+                </div>
+              </div>
+              <p style="font-size:0.89rem; color:var(--ink-secondary); margin:0 0 0.5rem;">${t.bio}</p>
+              <div style="margin-top:auto;"><span class="badge badge-geo">${t.status}</span></div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.getElementById("advisors-grid").innerHTML = people.advisorsAlumni.map((a) => `
+        <article class="prop-box" style="padding:1.4rem;">
+          <h3 style="font-size:1.18rem;">${a.name}</h3>
+          <div class="person-role" style="margin:0.25rem 0 0.55rem;">${a.role}</div>
+          <p style="font-size:0.91rem; color:var(--ink-secondary); margin:0;">${a.bio}</p>
+        </article>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

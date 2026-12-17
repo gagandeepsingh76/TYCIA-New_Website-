@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights &amp; Stories — TYCIA Foundation</title>
+  <meta name="description" content="Field notes, leader stories, case studies, essays, and public talks from TYCIA Foundation.">
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="insights">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <span>Insights &amp; Stories</span></div>
+        <h1>Field learning, evidence, and proximate voices.</h1>
+        <p class="lead">
+          A practitioner knowledge hub documenting what works, what failed, and how philanthropy and public systems can better back local leaders.
+        </p>
+        <div class="btn-group" id="insight-filters" style="margin-top:1.4rem;">
+          <button class="btn btn-primary" type="button" data-type="all">All</button>
+          <button class="btn btn-outline" type="button" data-type="Essays & Publications">Essays &amp; Publications</button>
+          <button class="btn btn-outline" type="button" data-type="Leader Stories">Leader Stories</button>
+          <button class="btn btn-outline" type="button" data-type="Case Studies">Case Studies</button>
+          <button class="btn btn-outline" type="button" data-type="Media & Talks">Media &amp; Talks</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cards-grid" id="insights-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="article-modal" id="article-dialog" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div>
+        <div id="modal-meta" style="font-size:0.8rem; font-weight:600; color:var(--accent-primary); margin-bottom:0.25rem;"></div>
+        <h2 id="modal-title" style="font-size:1.5rem;"></h2>
+      </div>
+      <button class="modal-close" type="button" id="modal-close-btn">Close</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const { insights } = window.TYCIA_DATA;
+      const grid = document.getElementById("insights-grid");
+      const filterBtns = document.querySelectorAll("#insight-filters button");
+      const dialog = document.getElementById("article-dialog");
+      const modalTitle = document.getElementById("modal-title");
+      const modalMeta = document.getElementById("modal-meta");
+      const modalBody = document.getElementById("modal-body");
+
+      function openArticle(id) {
+        const post = insights.find((p) => p.id === id);
+        if (!post) return;
+        modalMeta.textContent = `${post.type} · ${post.author} · ${post.geography}`;
+        modalTitle.textContent = post.title;
+        modalBody.innerHTML = post.body.map((para) => `<p>${para}</p>`).join("");
+        if (typeof dialog.showModal === "function") {
+          dialog.showModal();
+        }
+      }
+
+      document.getElementById("modal-close-btn").addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+
+      const imgMap = {
+        "decentralising-philanthropy": "assets/img/fundable-cover.jpg",
+        "climate-extreme-poverty": "assets/img/social-farm-cover.png",
+        "noor-ayesha-story": "assets/img/unnati-1.jpg",
+        "disha-story": "assets/img/digital-mount-1.jpg",
+        "social-farm-learning": "assets/img/korku-1.jpg",
+        "tedx-talks": "assets/img/youth-1.jpg"
+      };
+
+      function render(type) {
+        const list = type === "all" ? insights : insights.filter((p) => p.type === type);
+        grid.innerHTML = list.map((post) => `
+          <article class="init-card" id="${post.id}">
+            <div class="init-thumb">
+              <img src="${imgMap[post.id] || 'assets/img/story-hero.jpg'}" alt="${post.title}" loading="lazy">
+            </div>
+            <div class="init-body">
+              <div class="tag-row">
+                <span class="badge badge-rel">${post.type}</span>
+                <span class="badge badge-geo">${post.geography}</span>
+              </div>
+              <h3>${post.title}</h3>
+              <p class="init-desc">${post.summary}</p>
+              <div class="init-meta">
+                <div><strong>${post.author}</strong> · ${post.date}</div>
+                <div>Topic: ${post.tag}</div>
+              </div>
+            </div>
+            <div class="init-actions">
+              <button class="btn btn-outline" type="button" data-read="${post.id}" style="padding:0.42rem 0.85rem; font-size:0.84rem;">Read full text</button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll("[data-read]").forEach((btn) => {
+          btn.addEventListener("click", () => openArticle(btn.dataset.read));
+        });
+      }
+
+      filterBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          filterBtns.forEach((x) => {
+            x.classList.remove("btn-primary");
+            x.classList.add("btn-outline");
+          });
+          b.classList.remove("btn-outline");
+          b.classList.add("btn-primary");
+          render(b.dataset.type);
+        });
+      });
+
+      render("all");
+      if (window.location.hash) {
+        openArticle(window.location.hash.slice(1));
+      }
+    });
+  </script>
+</body>
+</html>

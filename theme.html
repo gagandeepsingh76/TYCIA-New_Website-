@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reimagining Theme — TYCIA Foundation Portfolio</title>
+  <meta name="description" content="Explore a dedicated Reimagining portfolio theme at TYCIA Foundation: context, approach, initiatives, leader voices, and evidence of change.">
+  <link rel="icon" type="image/png" href="assets/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="portfolio">
+  <header class="site-header" id="site-header"></header>
+
+  <main id="main-content">
+    <section class="page-hero" id="theme-hero"></section>
+
+    <section class="section">
+      <div class="container prop-grid" id="theme-context"></div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container" id="theme-initiatives"></div>
+    </section>
+
+    <section class="section" id="theme-story-wrap"></section>
+
+    <section class="section section-dark" id="theme-evidence"></section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const params = new URLSearchParams(window.location.search);
+      const themeId = params.get("theme") || "conflict";
+      const { themes, initiatives } = window.TYCIA_DATA;
+      const t = themes.find((x) => x.id === themeId) || themes[0];
+      const items = initiatives.filter((i) => i.theme === t.id);
+
+      document.title = `${t.num}. ${t.title} — TYCIA Foundation`;
+
+      // Theme switcher links
+      const themePills = themes.map((x) =>
+        `<a class="btn ${x.id === t.id ? "btn-primary" : "btn-outline"}" href="theme.html?theme=${x.id}" style="padding:0.45rem 0.85rem; font-size:0.84rem;">${x.num}. ${x.title.replace("Reimagining ", "")}</a>`
+      ).join("");
+
+      document.getElementById("theme-hero").innerHTML = `
+        <div class="container">
+          <div class="breadcrumb"><a href="index.html">Home</a> / <a href="portfolio.html">Our Portfolio</a> / <span>${t.title}</span></div>
+          <h1>${t.num}. ${t.title}</h1>
+          <p class="lead">${t.subtitle}</p>
+          <div class="btn-group" style="margin-top:1.4rem;">${themePills}</div>
+        </div>
+      `;
+
+      document.getElementById("theme-context").innerHTML = `
+        <div>
+          <h2>The Challenge &amp; Context</h2>
+          <p style="margin-top:0.8rem; color:var(--ink-secondary);">${t.challenge}</p>
+        </div>
+        <div class="prop-box highlight" style="padding:1.5rem;">
+          <h3>TYCIA’s Incubator Approach</h3>
+          <p style="margin-top:0.65rem; color:var(--ink-primary); margin-bottom:0;">${t.approach}</p>
+        </div>
+      `;
+
+      // Special Section 7 rule for Criminal Justice: Second Chance & Unlearn visible as primary distinct initiatives, other prison-reform interventions grouped below
+      const initWrap = document.getElementById("theme-initiatives");
+      if (t.id === "criminal-justice") {
+        const primary = items.filter((i) => i.cjPrimary);
+        const secondary = items.filter((i) => !i.cjPrimary);
+        initWrap.innerHTML = `
+          <div class="section-header">
+            <div>
+              <h2>Primary Initiatives</h2>
+              <p class="lead" style="margin-top:0.4rem; margin-bottom:0;">Flagship criminal-justice programmes anchoring the portfolio.</p>
+            </div>
+          </div>
+          <div class="cards-grid-2" style="margin-bottom:3rem;">
+            ${primary.map(window.TYCIA_UI.renderInitiativeCard).join("")}
+          </div>
+
+          <div class="section-header">
+            <div>
+              <h2>Other Prison Reform &amp; Reintegration Initiatives</h2>
+              <p class="lead" style="margin-top:0.4rem; margin-bottom:0;">Complementary schools, helplines, legal aid, and restorative interventions nested within the criminal justice ecosystem.</p>
+            </div>
+          </div>
+          <div class="cards-grid">
+            ${secondary.map(window.TYCIA_UI.renderInitiativeCard).join("")}
+          </div>
+        `;
+      } else {
+        initWrap.innerHTML = `
+          <div class="section-header">
+            <div>
+              <h2>Initiatives Under ${t.title}</h2>
+              <p class="lead" style="margin-top:0.4rem; margin-bottom:0;">Select any card for a complete profile, TYCIA’s contribution, verified indicators, and external microsite links.</p>
+            </div>
+          </div>
+          <div class="${items.length === 1 ? "cards-grid-2" : "cards-grid"}">
+            ${items.map(window.TYCIA_UI.renderInitiativeCard).join("")}
+          </div>
+        `;
+      }
+
+      document.getElementById("theme-story-wrap").innerHTML = `
+        <div class="container">
+          <article class="leader-feature">
+            <div class="leader-photo">
+              <img src="${t.heroImage}" alt="${t.title} documentary photograph">
+            </div>
+            <div class="leader-content">
+              <div class="tag-row" style="margin-bottom:0.85rem;">
+                <span class="badge badge-rel">Leader &amp; Field Voice</span>
+              </div>
+              <blockquote class="leader-quote">“${t.leaderQuote.quote}”</blockquote>
+              <p style="font-weight:600; margin-bottom:0.2rem;">${t.leaderQuote.author}</p>
+              <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:0;">${t.leaderQuote.role}</p>
+            </div>
+          </article>
+        </div>
+      `;
+
+      document.getElementById("theme-evidence").innerHTML = `
+        <div class="container" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2rem;">
+          <div style="max-width:65ch;">
+            <h2>Evidence of Change</h2>
+            <p class="lead" style="margin-top:0.65rem; margin-bottom:0;">${t.evidence}</p>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn-ember" href="partner.html">Partner on this theme</a>
+            <a class="btn btn-outline" href="portfolio.html">Back to full portfolio</a>
+          </div>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
