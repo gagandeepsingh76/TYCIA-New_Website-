@@ -1120,6 +1120,14 @@ textarea:focus-visible {
   gap: 20px;
 }
 
+@media (min-width: 641px) {
+  .cards-grid-2 > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 20px) / 2);
+  }
+}
+
 @media (max-width: 960px) {
   .cards-grid { grid-template-columns: repeat(2, 1fr); }
 }
