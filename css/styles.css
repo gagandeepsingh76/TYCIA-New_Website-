@@ -188,6 +188,7 @@ textarea:focus-visible {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .brand-sub {
@@ -304,7 +305,7 @@ a.nav-cta:hover,
     justify-content: space-between;
   }
 
-  .nav-cta-desktop {
+  a.nav-cta.nav-cta-desktop {
     display: none;
   }
 
