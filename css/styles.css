@@ -601,6 +601,11 @@ textarea:focus-visible {
   scrollbar-width: none;
 }
 
+.shelf-track.is-auto-gliding {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
 .shelf-track::-webkit-scrollbar {
   display: none;
 }
