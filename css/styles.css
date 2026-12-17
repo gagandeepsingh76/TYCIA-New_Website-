@@ -143,10 +143,10 @@ textarea:focus-visible {
 }
 
 .header-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1rem;
   height: 64px;
 }
 
@@ -154,6 +154,7 @@ textarea:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 10px;
+  justify-self: start;
   text-decoration: none;
   color: rgba(0, 0, 0, 0.9);
   flex-shrink: 0;
@@ -196,6 +197,7 @@ textarea:focus-visible {
 .main-nav {
   display: flex;
   align-items: center;
+  justify-self: center;
 }
 
 .nav-links {
@@ -247,21 +249,37 @@ textarea:focus-visible {
   transform: scaleX(1);
 }
 
+a.nav-cta,
 .nav-links a.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: auto;
+  text-decoration: none;
+  white-space: nowrap;
   background: linear-gradient(135deg, #1d1d1f 0%, #3a1224 100%);
   color: #ffffff;
+  font-size: 13.5px;
   font-weight: 600;
-  padding: 8px 16px;
+  padding: 8px 18px;
   border-radius: var(--radius-pill);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
   transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.nav-cta-desktop {
+  justify-self: end;
+}
+
+.nav-cta-mobile {
+  display: none;
 }
 
 .nav-links a.nav-cta::after {
   display: none;
 }
 
+a.nav-cta:hover,
 .nav-links a.nav-cta:hover {
   color: #ffffff;
   transform: translateY(-1px);
@@ -281,6 +299,20 @@ textarea:focus-visible {
 }
 
 @media (max-width: 960px) {
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .nav-cta-desktop {
+    display: none;
+  }
+
+  .nav-cta-mobile {
+    display: list-item;
+    margin-top: 8px;
+  }
+
   .menu-toggle {
     display: inline-flex;
     align-items: center;

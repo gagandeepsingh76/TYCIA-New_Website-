@@ -16,11 +16,19 @@
     const header = document.getElementById("site-header");
     if (!header) return;
 
-    const linksHtml = NAV_ITEMS.map((item) => {
+    const navLinksOnly = NAV_ITEMS.filter((i) => !i.cta);
+    const ctaItem = NAV_ITEMS.find((i) => i.cta);
+
+    const linksHtml = navLinksOnly.map((item) => {
       const current = item.key === activeKey ? ' aria-current="page"' : "";
-      const cls = item.cta ? ' class="nav-cta"' : "";
-      return `<li><a href="${item.href}"${cls}${current}>${item.label}</a></li>`;
-    }).join("");
+      return `<li><a href="${item.href}"${current}>${item.label}</a></li>`;
+    }).join("") + (ctaItem
+      ? `<li class="nav-cta-mobile"><a href="${ctaItem.href}" class="nav-cta"${ctaItem.key === activeKey ? ' aria-current="page"' : ""}>${ctaItem.label}</a></li>`
+      : "");
+
+    const desktopCtaHtml = ctaItem
+      ? `<a href="${ctaItem.href}" class="nav-cta nav-cta-desktop"${ctaItem.key === activeKey ? ' aria-current="page"' : ""}>${ctaItem.label}</a>`
+      : "";
 
     header.innerHTML = `
       <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -35,6 +43,12 @@
           </span>
         </a>
 
+        <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-links">${linksHtml}</ul>
+        </nav>
+
+        ${desktopCtaHtml}
+
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -43,10 +57,6 @@
           </svg>
           <span>Menu</span>
         </button>
-
-        <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
-          <ul class="nav-links">${linksHtml}</ul>
-        </nav>
       </div>
     `;
 
