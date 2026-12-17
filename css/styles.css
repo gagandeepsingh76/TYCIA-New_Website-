@@ -308,10 +308,10 @@ textarea:focus-visible {
   position: relative;
   background: #ffffff;
   text-align: center;
-  padding: 11px 20px;
-  font-size: 13.5px;
-  line-height: 1.4;
-  letter-spacing: -0.014em;
+  padding: 14px 20px;
+  font-size: 14px;
+  line-height: 1.42859;
+  letter-spacing: -0.016em;
   color: var(--apple-ink);
   animation: appleRibbonIn 0.55s var(--apple-ease-out) both;
 }
@@ -350,8 +350,18 @@ textarea:focus-visible {
 
 /* ==================== APPLE TWO-TONE STORE HEADER ==================== */
 .apple-store-hero {
-  padding: clamp(20px, 2.4vw, 28px) 0 clamp(10px, 1.5vw, 18px);
+  padding: clamp(48px, 6vw, 76px) 0 clamp(44px, 5vw, 72px);
   animation: appleFadeSlideUp 0.65s var(--apple-ease-out) both;
+}
+
+@media (min-width: 1024px) {
+  .apple-store-hero {
+    min-height: calc(100svh - 114px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(48px, 6vw, 76px) 0 clamp(56px, 7vw, 96px);
+  }
 }
 
 .store-hero-grid {
