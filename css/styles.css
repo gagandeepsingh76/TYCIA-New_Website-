@@ -1604,23 +1604,29 @@ dialog.article-modal::backdrop {
 }
 
 .logos-strip img {
-  height: 30px;
+  height: 34px;
   width: auto;
-  max-width: 128px;
+  max-width: 145px;
   object-fit: contain;
-  filter: grayscale(100%);
-  opacity: 0.72;
-  transition: filter 0.25s ease, opacity 0.25s ease;
+  filter: none;
+  opacity: 1;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.logos-strip img[src*="ashoka"],
+.logos-strip img[src*="ashoka"] {
+  height: 54px;
+}
+
 .logos-strip img[src*="aif"] {
-  height: 40px;
+  height: 44px;
+}
+
+.logos-strip img[src*="ted"] {
+  height: 28px;
 }
 
 .logos-strip img:hover {
-  filter: grayscale(0%);
-  opacity: 1;
+  transform: scale(1.07);
 }
 
 /* ==================== FANCY OBSIDIAN APPLE DIRECTORY FOOTER ==================== */
