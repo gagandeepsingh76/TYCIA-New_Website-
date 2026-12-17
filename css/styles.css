@@ -22,7 +22,8 @@
 
   --apple-ease: cubic-bezier(0.4, 0, 0.25, 1);
   --apple-ease-out: cubic-bezier(0.15, 0, 0.2, 1);
-  --font-apple: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-apple: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --container-max: 1200px;
   --container-pad: clamp(20px, 4vw, 40px);
   --rail-gutter: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
@@ -44,13 +45,22 @@ body {
   background-color: var(--apple-bg);
   color: var(--apple-ink);
   font-family: var(--font-apple);
-  font-size: 17px;
-  line-height: 1.47059;
-  letter-spacing: -0.022em;
+  font-size: 16.5px;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+h1, h2, h3, h4,
+.store-hero-title,
+.shelf-heading,
+.apple-card-title,
+.diff-mini-card h3,
+.brand-title {
+  font-family: var(--font-display);
 }
 
 img {
@@ -116,16 +126,16 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  height: 44px;
+  gap: 1.25rem;
+  height: 64px;
 }
 
 .brand-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-decoration: none;
-  color: rgba(0, 0, 0, 0.88);
+  color: rgba(0, 0, 0, 0.9);
   flex-shrink: 0;
   transition: color 0.25s ease;
 }
@@ -135,8 +145,8 @@ textarea:focus-visible {
 }
 
 .brand-logo-wrap {
-  width: 22px;
-  height: 22px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -154,9 +164,9 @@ textarea:focus-visible {
 }
 
 .brand-title {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .brand-sub {
@@ -171,7 +181,7 @@ textarea:focus-visible {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.85rem, 1.5vw, 1.45rem);
+  gap: clamp(1rem, 1.75vw, 1.65rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -180,11 +190,11 @@ textarea:focus-visible {
 .nav-links a {
   display: inline-flex;
   align-items: center;
-  height: 44px;
+  height: 64px;
   padding: 0 4px;
   text-decoration: none;
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 500;
   letter-spacing: -0.01em;
   color: rgba(0, 0, 0, 0.8);
   transition: color 0.32s cubic-bezier(0.4, 0, 0.6, 1);
@@ -194,12 +204,12 @@ textarea:focus-visible {
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
   color: #000000;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .nav-links a.nav-cta {
   color: var(--apple-blue);
-  font-weight: 500;
+  font-weight: 600;
   padding: 0 4px;
 }
 
@@ -229,7 +239,7 @@ textarea:focus-visible {
 
   .main-nav {
     position: fixed;
-    inset: 44px 0 0 0;
+    inset: 64px 0 0 0;
     background: var(--apple-surface-alt);
     padding: 24px;
     flex-direction: column;
@@ -721,10 +731,10 @@ textarea:focus-visible {
 
 .diff-mini-card h3 {
   margin: 0;
-  font-size: 22px;
+  font-size: 19.5px;
   font-weight: 600;
-  line-height: 1.18;
-  letter-spacing: 0.006em;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
   color: var(--tone-ink, var(--apple-ink));
   padding-right: 18px;
 }
@@ -779,18 +789,18 @@ textarea:focus-visible {
 .apple-seg-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
   margin-bottom: 28px;
 }
 
 .apple-seg-btn {
-  padding: 7px 13px;
+  padding: 7px 11px;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(0, 0, 0, 0.14);
   background: transparent;
   color: var(--apple-ink);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
