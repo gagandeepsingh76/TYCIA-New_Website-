@@ -1532,6 +1532,14 @@ textarea:focus-visible {
   border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--apple-ease), box-shadow 0.3s var(--apple-ease);
+}
+
+.person-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .person-portrait {
@@ -1546,8 +1554,56 @@ textarea:focus-visible {
   object-position: top;
 }
 
-.person-body { padding: 20px; }
-.person-role { font-size: 13px; font-weight: 600; color: var(--apple-blue); margin: 4px 0 8px; }
+.person-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.person-role {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--apple-blue);
+  margin: 4px 0 8px;
+}
+
+.person-card-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: #eef5fc;
+  border: 1px solid rgba(10, 102, 194, 0.22);
+  color: #0a66c2;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
+}
+
+.linkedin-link svg {
+  flex-shrink: 0;
+}
+
+.linkedin-link:hover {
+  background: #0a66c2;
+  border-color: #0a66c2;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(10, 102, 194, 0.28);
+}
 
 .form-grid {
   display: grid;
