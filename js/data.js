@@ -159,8 +159,8 @@ window.TYCIA_DATA = {
       partnerships: "Recognised by Swedish Institute Gender Leader Lab and India Leaders for Social Sector (ILSS).",
       image: "assets/img/unlearn-cover.jpg",
       imageAlt: "Participant writing reflective response during a Project Unlearn workshop",
-      externalUrl: "https://www.projectsecondchance.in/",
-      externalLabel: "Explore via Project Second Chance",
+      externalUrl: "https://www.projectunlearn.in/",
+      externalLabel: "Visit projectunlearn.in",
       featuredHome: true,
       cjPrimary: true
     },
@@ -219,11 +219,11 @@ window.TYCIA_DATA = {
         { metric: "170+", label: "Female STEM students supported in Grades 10–12 (Delhi govt. schools, initial cohort 2022–23)" },
         { metric: "Grades 10–12", label: "Sustained bridge from secondary science track to tertiary education" }
       ],
-      partnerships: "Delhi Government school networks (external microsite/social link currently being mapped).",
+      partnerships: "Delhi Government school networks.",
       image: "assets/img/unnati-1.jpg",
       imageAlt: "Mentor guiding a female STEM student in a Delhi government school classroom",
-      externalUrl: null,
-      externalLabel: "External microsite / social link to be mapped",
+      externalUrl: "https://tyciafoundation.org/unnati.html",
+      externalLabel: "Visit Unnati (Wings for HER) page",
       featuredHome: true
     },
     {
@@ -280,8 +280,8 @@ window.TYCIA_DATA = {
       partnerships: "Education partners (link mapping in progress).",
       image: "assets/img/story-hero.jpg",
       imageAlt: "Students reading notebooks together in a community learning space",
-      externalUrl: null,
-      externalLabel: "External microsite / social link to be mapped",
+      externalUrl: "https://tyciafoundation.org/education.html",
+      externalLabel: "Explore Education portfolio",
       featuredHome: false
     },
     {
@@ -310,8 +310,8 @@ window.TYCIA_DATA = {
       partnerships: "APV School, Uttarakhand.",
       image: "assets/img/digital-mount-1.jpg",
       imageAlt: "Students using smart classroom technology in rural Uttarakhand",
-      externalUrl: null,
-      externalLabel: "External microsite / social link to be mapped",
+      externalUrl: "https://tyciafoundation.org/digital-mount.html",
+      externalLabel: "Visit Digital Mountains page",
       featuredHome: false
     },
     {
@@ -454,8 +454,8 @@ window.TYCIA_DATA = {
       partnerships: "Project Second Chance network and legal aid practitioners.",
       image: "assets/img/second-chance-cover.jpg",
       imageAlt: "Reading and legal literacy resources inside correctional library",
-      externalUrl: "https://www.projectsecondchance.in/",
-      externalLabel: "Explore via Project Second Chance",
+      externalUrl: "https://www.rihaai.org/",
+      externalLabel: "Visit rihaai.org",
       featuredHome: false,
       cjPrimary: false
     },
@@ -483,8 +483,8 @@ window.TYCIA_DATA = {
       partnerships: "Project Second Chance ecosystem.",
       image: "assets/img/second-chance-cover.jpg",
       imageAlt: "Criminal justice reform environment",
-      externalUrl: null,
-      externalLabel: "Profile housed on TYCIA website",
+      externalUrl: "https://tyciafoundation.org/criminal-justice.html",
+      externalLabel: "Explore Criminal Justice hub",
       featuredHome: false,
       cjPrimary: false
     },
@@ -512,8 +512,8 @@ window.TYCIA_DATA = {
       partnerships: "Project Second Chance ecosystem.",
       image: "assets/img/unlearn-cover.jpg",
       imageAlt: "Workshop and skill session under criminal justice portfolio",
-      externalUrl: null,
-      externalLabel: "Profile housed on TYCIA website",
+      externalUrl: "https://www.ecorform.org/",
+      externalLabel: "Visit ecorform.org",
       featuredHome: false,
       cjPrimary: false
     },
@@ -545,8 +545,8 @@ window.TYCIA_DATA = {
       partnerships: "Korku farmer collectives and agricultural contract buyers.",
       image: "assets/img/social-farm-cover.png",
       imageAlt: "Agricultural fieldwork in the Satpura forests, Madhya Pradesh",
-      externalUrl: null,
-      externalLabel: "Legacy learning record on TYCIA",
+      externalUrl: "https://tyciafoundation.org/livelihoods.html",
+      externalLabel: "Visit Livelihoods archive",
       featuredHome: false
     },
     {
@@ -606,8 +606,8 @@ window.TYCIA_DATA = {
       partnerships: "Represented at Indiaspora Abu Dhabi and global diaspora giving networks.",
       image: "assets/img/fundable-cover.jpg",
       imageAlt: "Girls smiling outside a village home in rural India (Ambada village story)",
-      externalUrl: null,
-      externalLabel: "Independent sister platform",
+      externalUrl: "https://www.fundableusa.org/",
+      externalLabel: "Visit fundableusa.org",
       featuredHome: false
     }
   ],

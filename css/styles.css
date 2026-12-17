@@ -130,6 +130,11 @@ textarea:focus-visible {
   transition: background-color 0.3s var(--apple-ease), border-color 0.3s var(--apple-ease), backdrop-filter 0.3s ease;
 }
 
+.site-header .container {
+  max-width: 1420px;
+  padding: 0 clamp(16px, 2vw, 28px);
+}
+
 .site-header.is-scrolled {
   background: rgba(245, 245, 247, 0.84);
   backdrop-filter: saturate(180%) blur(20px);
@@ -460,13 +465,15 @@ textarea:focus-visible {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(10px, 1.4vw, 22px);
+  gap: clamp(8px, 1vw, 14px);
   overflow: visible;
-  padding: 26px 0 22px;
+  padding: 28px 0 22px;
+  margin-inline: -32px;
 }
 
-@media (max-width: 1039px) {
+@media (max-width: 1200px) {
   .category-rail {
+    margin-inline: 0;
     justify-content: flex-start;
     overflow-x: auto;
     padding: 24px 4px 24px;
@@ -490,7 +497,7 @@ textarea:focus-visible {
   text-decoration: none;
   color: rgba(0, 0, 0, 0.85);
   flex: 0 0 auto;
-  width: 120px;
+  width: 136px;
   padding: 0 4px;
   text-align: center;
   animation: catTileIn 0.7s var(--apple-ease-out) both;
@@ -517,12 +524,12 @@ textarea:focus-visible {
 }
 
 .cat-thumb {
-  width: 112px;
-  height: 76px;
-  border-radius: 14px;
+  width: 130px;
+  height: 90px;
+  border-radius: 16px;
   overflow: hidden;
   background: transparent;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.09);
   transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
   will-change: transform;
 }
@@ -751,6 +758,57 @@ textarea:focus-visible {
 
 .apple-card:hover .apple-card-media img {
   transform: scale(1.035);
+}
+
+.apple-card-cover-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.apple-card-ext-pill {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  color: var(--apple-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.apple-card-ext-pill:hover {
+  background: #0071e3;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.init-ext-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: #eef5fc;
+  color: #0066cc;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.init-ext-pill:hover {
+  background: #0066cc;
+  color: #ffffff;
 }
 
 .apple-card-circle {

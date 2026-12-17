@@ -176,13 +176,21 @@
     `;
   }
 
+  function formatDomain(url) {
+    try {
+      return new URL(url).hostname.replace(/^www\./, "");
+    } catch {
+      return "Website";
+    }
+  }
+
   function renderInitiativeCard(item) {
     const isLegacy = item.relationship === "Legacy / concluded";
     const relClass = isLegacy ? "badge badge-legacy" : "badge badge-rel";
     const proof = item.impact && item.impact.length ? `${item.impact[0].metric} — ${item.impact[0].label}` : item.year;
 
     const extHtml = item.externalUrl
-      ? `<a class="link-arrow" href="${item.externalUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;">External link</a>`
+      ? `<a class="init-ext-pill" href="${item.externalUrl}" target="_blank" rel="noopener noreferrer">${formatDomain(item.externalUrl)} &#8599;</a>`
       : `<span style="font-size:0.78rem; color:var(--ink-muted);">TYCIA Profile</span>`;
 
     return `
@@ -215,7 +223,8 @@
   window.TYCIA_UI = {
     renderHeader,
     renderFooter,
-    renderInitiativeCard
+    renderInitiativeCard,
+    formatDomain
   };
 
   function initScrollEffects() {
