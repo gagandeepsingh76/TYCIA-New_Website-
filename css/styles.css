@@ -201,7 +201,7 @@ textarea:focus-visible {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 1.75vw, 1.65rem);
+  gap: clamp(0.65rem, 1.35vw, 1.65rem);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -214,7 +214,7 @@ textarea:focus-visible {
   height: 64px;
   padding: 0 4px;
   text-decoration: none;
-  font-size: 14px;
+  font-size: clamp(12.5px, 0.98vw, 14px);
   font-weight: 500;
   letter-spacing: -0.01em;
   color: rgba(0, 0, 0, 0.8);
@@ -374,22 +374,28 @@ textarea:focus-visible {
   animation: appleFadeSlideUp 0.65s var(--apple-ease-out) both;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (min-height: 680px) {
   .apple-store-hero {
     min-height: calc(100svh - 114px);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: clamp(48px, 6vw, 76px) 0 clamp(56px, 7vw, 96px);
+    padding: clamp(32px, 4.5vw, 68px) 0 clamp(44px, 5.5vw, 88px);
   }
 }
 
 .store-hero-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(20px, 3vw, 44px);
+}
+
+@media (max-width: 860px) {
+  .store-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
 }
 
 .store-hero-title {
@@ -465,18 +471,23 @@ textarea:focus-visible {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(8px, 1vw, 14px);
+  gap: clamp(6px, 1vw, 15px);
   overflow: visible;
-  padding: 28px 0 22px;
-  margin-inline: -32px;
+  padding: 26px 0 20px;
 }
 
-@media (max-width: 1200px) {
+@media (min-width: 1320px) {
+  .category-rail {
+    margin-inline: -24px;
+  }
+}
+
+@media (max-width: 1023px) {
   .category-rail {
     margin-inline: 0;
     justify-content: flex-start;
     overflow-x: auto;
-    padding: 24px 4px 24px;
+    padding: 22px 4px 22px;
     scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, #000000 94%, transparent 100%);
     mask-image: linear-gradient(to right, #000000 94%, transparent 100%);
@@ -497,7 +508,7 @@ textarea:focus-visible {
   text-decoration: none;
   color: rgba(0, 0, 0, 0.85);
   flex: 0 0 auto;
-  width: 136px;
+  width: clamp(106px, 9.2vw, 136px);
   padding: 0 4px;
   text-align: center;
   animation: catTileIn 0.7s var(--apple-ease-out) both;
@@ -524,8 +535,8 @@ textarea:focus-visible {
 }
 
 .cat-thumb {
-  width: 130px;
-  height: 90px;
+  width: clamp(100px, 8.8vw, 130px);
+  height: clamp(70px, 6.2vw, 90px);
   border-radius: 16px;
   overflow: hidden;
   background: transparent;
@@ -987,6 +998,15 @@ textarea:focus-visible {
 }
 
 @media (max-width: 820px) {
+  .apple-seg-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  .apple-seg-bar::-webkit-scrollbar {
+    display: none;
+  }
   .apple-seg-panel {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -1214,6 +1234,30 @@ textarea:focus-visible {
   }
 }
 
+/* Auto center-align text & controls inside single/standalone centered cards */
+.cards-grid-2 > :last-child:nth-child(odd),
+.cards-grid:has(> :only-child) > :only-child,
+.is-centered-card {
+  text-align: center;
+}
+
+.cards-grid:has(> :only-child) > :only-child {
+  flex: 0 1 460px;
+}
+
+.cards-grid-2 > :last-child:nth-child(odd) .stage-card-head,
+.cards-grid-2 > :last-child:nth-child(odd) .tag-row,
+.cards-grid-2 > :last-child:nth-child(odd) .init-actions,
+.cards-grid:has(> :only-child) > :only-child .tag-row,
+.cards-grid:has(> :only-child) > :only-child .init-actions {
+  justify-content: center;
+}
+
+.is-centered-card p {
+  max-width: 68ch;
+  margin-inline: auto;
+}
+
 @media (max-width: 960px) {
   .cards-grid > * { flex: 0 1 calc((100% - 20px) / 2); }
 }
@@ -1388,6 +1432,7 @@ textarea:focus-visible {
   background: rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-card);
   padding: 24px;
+  text-align: center;
 }
 
 .metric-val {
@@ -1557,7 +1602,8 @@ textarea:focus-visible {
 .story-stat-tile {
   background: #ffffff;
   border-radius: 14px;
-  padding: 14px 16px;
+  padding: 16px;
+  text-align: center;
   box-shadow: var(--shadow-card);
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
 }
@@ -1586,8 +1632,59 @@ textarea:focus-visible {
   background: linear-gradient(135deg, #1c1018 0%, #2a1220 100%);
   color: #ffffff;
   border-radius: var(--radius-card);
-  padding: 20px 22px;
+  padding: 22px 24px;
+  text-align: center;
   box-shadow: var(--shadow-card);
+}
+
+/* Theme Leader Feature Split Card */
+.leader-feature {
+  background: #ffffff;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: stretch;
+}
+
+.leader-photo {
+  position: relative;
+  min-height: 290px;
+  background: #e5e5ea;
+}
+
+.leader-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.leader-content {
+  padding: clamp(24px, 4vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.leader-quote {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--apple-ink);
+}
+
+@media (max-width: 820px) {
+  .leader-feature {
+    grid-template-columns: 1fr;
+  }
+  .leader-photo {
+    min-height: 220px;
+    aspect-ratio: 16 / 10;
+  }
 }
 
 .story-future-card h3 {
