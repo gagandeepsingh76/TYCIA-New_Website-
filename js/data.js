@@ -705,25 +705,25 @@ window.TYCIA_DATA = {
         name: "Pramila Chauhan",
         role: "Co-Lead, Tribal Rights (Korku Education)",
         bio: "A Korku community leader who authored a Korku–Hindi–Korku dictionary to dismantle language exclusion in primary schools and leads grassroots outreach keeping Korku children in school.",
-        image: "assets/img/korku-1.jpg",
+        image: "assets/img/pramila-team.webp",
         category: "Community Leader"
       }
     ],
     team: [
-      { name: "Gauri Sharma", role: "Lead, Criminal Justice", bio: "MSW (TISS) & PhD in Rehabilitation of Prisoners (Delhi University); leads curriculum and incarcerated youth programme design.", status: "Verify 2026 role" },
-      { name: "Eleena George", role: "Lead, Criminal Justice", bio: "Sociology (Ambedkar University, Delhi); leads on-ground contextualised education inside Delhi NCR prisons.", status: "Verify 2026 role", linkedin: "https://www.linkedin.com/in/eleena-george-763567148/" },
-      { name: "Prakash Raikwar", role: "Lead, Community Initiatives", bio: "From Bundelkhand, MP; leads urban migrant youth, health, sanitation, and street-theatre outreach in Delhi.", status: "Verify 2026 role", linkedin: "https://in.linkedin.com/in/prakash-raikwar-44a5aa389" },
-      { name: "Tousif Alishah", role: "Lead, Tribal Rights", bio: "Joined TYCIA in 2018; leads community engagement across Korku education and tribal livelihoods in MP.", status: "Verify 2026 role", linkedin: "https://in.linkedin.com/in/tousif-ali-shah-7b5712184" },
-      { name: "Richa Sundra", role: "Lead, Livelihoods", bio: "8+ years incubating sustainable small-scale livelihood and health projects for young women across India.", status: "Verify 2026 role", linkedin: "https://www.linkedin.com/in/richa-sundra-0472a5167/" },
-      { name: "Rayan Mehta", role: "Lead, Ground Reporting & Communications", bio: "Journalism (Osmania University); joined during COVID-19 to document community response and field stories.", status: "Verify 2026 role", linkedin: "https://in.linkedin.com/in/rayanmehta" },
-      { name: "Vishwas Bhutani", role: "Finance, Admin & HR", bio: "Commerce graduate (University of Delhi) supporting organisational finance and operations.", status: "Verify 2026 role", linkedin: "https://www.linkedin.com/in/vishwas-bhutani-106453136/" },
-      { name: "Navdha Mehra", role: "Admin, Finance & HR", bio: "Economics postgraduate supporting HR systems and financial administration.", status: "Verify 2026 role", linkedin: "https://in.linkedin.com/in/navdha-mehra-53ba841b9" }
+      { name: "Gauri Sharma", role: "Lead, Criminal Justice", bio: "MSW (TISS) & PhD in Rehabilitation of Prisoners (Delhi University); leads curriculum and incarcerated youth programme design.", status: "Verify 2026 role", image: "assets/img/gauri-team.webp" },
+      { name: "Eleena George", role: "Lead, Criminal Justice", bio: "Sociology (Ambedkar University, Delhi); leads on-ground contextualised education inside Delhi NCR prisons.", status: "Verify 2026 role", image: "assets/img/eleena-team.webp", linkedin: "https://www.linkedin.com/in/eleena-george-763567148/" },
+      { name: "Prakash Raikwar", role: "Lead, Community Initiatives", bio: "From Bundelkhand, MP; leads urban migrant youth, health, sanitation, and street-theatre outreach in Delhi.", status: "Verify 2026 role", image: "assets/img/prakash-team.webp", linkedin: "https://in.linkedin.com/in/prakash-raikwar-44a5aa389" },
+      { name: "Tousif Alishah", role: "Lead, Tribal Rights", bio: "Joined TYCIA in 2018; leads community engagement across Korku education and tribal livelihoods in MP.", status: "Verify 2026 role", image: "assets/img/tousif-team.webp", linkedin: "https://in.linkedin.com/in/tousif-ali-shah-7b5712184" },
+      { name: "Richa Sundra", role: "Lead, Livelihoods", bio: "8+ years incubating sustainable small-scale livelihood and health projects for young women across India.", status: "Verify 2026 role", image: "assets/img/richa-team.webp", linkedin: "https://www.linkedin.com/in/richa-sundra-0472a5167/" },
+      { name: "Rayan Mehta", role: "Lead, Ground Reporting & Communications", bio: "Journalism (Osmania University); joined during COVID-19 to document community response and field stories.", status: "Verify 2026 role", image: "assets/img/rayan-team.webp", linkedin: "https://in.linkedin.com/in/rayanmehta" },
+      { name: "Vishwas Bhutani", role: "Finance, Admin & HR", bio: "Commerce graduate (University of Delhi) supporting organisational finance and operations.", status: "Verify 2026 role", image: "assets/img/vishwas-team.webp", linkedin: "https://www.linkedin.com/in/vishwas-bhutani-106453136/" },
+      { name: "Navdha Mehra", role: "Admin, Finance & HR", bio: "Economics postgraduate supporting HR systems and financial administration.", status: "Verify 2026 role", image: "assets/img/navdha-team.webp", linkedin: "https://in.linkedin.com/in/navdha-mehra-53ba841b9" }
     ],
     advisorsAlumni: [
       { name: "Sudhir Yadav, IPS (Retd.)", role: "Co-Founder, Project Second Chance", bio: "Former Director General of Delhi Prisons; co-conceptualised Project Second Chance with Mohit Raj in 2017 to institutionalise prison reform." },
-      { name: "Tabish Bilal", role: "Co-Founder, Fundable Inc. | TYCIA Alumni Lead", bio: "HRM graduate (Jamia Millia Islamia); led Criminal Justice & Youth Education at TYCIA before co-founding Fundable Inc. (US 501(c)(3)) in 2022.", linkedin: "https://www.linkedin.com/in/tabishbilal1991/" },
-      { name: "Lindsay Saligman", role: "Co-Founder, Fundable Inc. | Drafting & Reporting", bio: "US-trained legal practitioner; supported TYCIA cross-thematic drafting from 2020 before co-founding Fundable Inc. in 2022.", linkedin: "https://www.linkedin.com/in/lindsay-saligman-15b663b8/" },
-      { name: "Global Advisory Engagements", role: "Ecosystem Stewardship (Mohit Raj)", bio: "Senior Advisor, AIF Banyan Impact Fellowship (2022–23); Advisor, GivFunds Singapore (2018–Present); Advisor & India Lead, 360Plus Foundation USA (2015–Present).", linkedin: "https://www.linkedin.com/in/mohitraj99" }
+      { name: "Tabish Bilal", role: "Co-Founder, Fundable Inc. | TYCIA Alumni Lead", bio: "HRM graduate (Jamia Millia Islamia); led Criminal Justice & Youth Education at TYCIA before co-founding Fundable Inc. (US 501(c)(3)) in 2022.", image: "assets/img/tabish-team.webp", linkedin: "https://www.linkedin.com/in/tabishbilal1991/" },
+      { name: "Lindsay Saligman", role: "Co-Founder, Fundable Inc. | Drafting & Reporting", bio: "US-trained legal practitioner; supported TYCIA cross-thematic drafting from 2020 before co-founding Fundable Inc. in 2022.", image: "assets/img/lindsay-team.webp", linkedin: "https://www.linkedin.com/in/lindsay-saligman-15b663b8/" },
+      { name: "Global Advisory Engagements", role: "Ecosystem Stewardship (Mohit Raj)", bio: "Senior Advisor, AIF Banyan Impact Fellowship (2022–23); Advisor, GivFunds Singapore (2018–Present); Advisor & India Lead, 360Plus Foundation USA (2015–Present).", image: "assets/img/mohit-team.webp", linkedin: "https://www.linkedin.com/in/mohitraj99" }
     ]
   },
 
