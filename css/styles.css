@@ -1109,9 +1109,19 @@ textarea:focus-visible {
 }
 
 .cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 20px;
+}
+
+.cards-grid > * {
+  flex: 0 1 calc((100% - 40px) / 3);
+  min-width: 0;
+}
+
+.cards-grid > [style*="grid-column"] {
+  flex: 1 1 100%;
 }
 
 .cards-grid-2 {
@@ -1129,10 +1139,11 @@ textarea:focus-visible {
 }
 
 @media (max-width: 960px) {
-  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid > * { flex: 0 1 calc((100% - 20px) / 2); }
 }
 @media (max-width: 640px) {
-  .cards-grid, .cards-grid-2 { grid-template-columns: 1fr; }
+  .cards-grid > * { flex: 0 1 100%; }
+  .cards-grid-2 { grid-template-columns: 1fr; }
 }
 
 .init-card {
@@ -1265,7 +1276,7 @@ textarea:focus-visible {
 
 .prop-box.highlight p,
 .prop-box.highlight li {
-  color: #d2d2d7;
+  color: #e5e5ea !important;
 }
 
 .hero-grid {
